@@ -1,83 +1,26 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
-import { createTelegramClient, verifyOTP } from '@/lib/telegram/client';
-import { encryptSession, hashPhoneNumber } from '@/lib/telegram/encryption';
-import { pendingAuths } from '../auth/route';
+import { NextResponse } from 'next/server';
+import { z } from 'zod';
+import { HttpError, requireMember, route } from '@/lib/http';
+import { createAdminClient } from '@/lib/supabase/admin';
+import { finishLogin } from '@/lib/telegram/client';
 
-export async function POST(request: NextRequest) {
-  try {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+const input = z.object({
+  code: z.string().trim().min(4).max(10),
+  sync_dms: z.boolean(),
+  sync_groups: z.boolean(),
+  sync_channels: z.boolean(),
+});
 
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+export const POST = route(async (request: Request) => {
+  const user = await requireMember();
+  const parsed = input.safeParse(await request.json().catch(() => null));
+  if (!parsed.success) throw new HttpError(422, 'Write the code from Telegram.');
 
-    const { code, syncDms = true, syncGroups = true, syncChannels = true } = await request.json();
-
-    if (!code) {
-      return NextResponse.json({ error: 'Verification code is required' }, { status: 400 });
-    }
-
-    const pendingAuth = pendingAuths.get(user.id);
-    if (!pendingAuth) {
-      return NextResponse.json(
-        { error: 'No pending authentication. Please request OTP again.' },
-        { status: 400 }
-      );
-    }
-
-    const { phoneCodeHash, phone, clientSession } = pendingAuth;
-
-    const client = await createTelegramClient(clientSession);
-    await client.connect();
-
-    const session = await verifyOTP(client, phone, code, phoneCodeHash);
-    const encryptedSession = encryptSession(session, user.id);
-    const phoneHash = hashPhoneNumber(phone);
-
-    const { data: existingConnection } = await supabase
-      .from('telegram_connections')
-      .select('id')
-      .eq('user_id', user.id)
-      .single();
-
-    if (existingConnection) {
-      await supabase
-        .from('telegram_connections')
-        .update({
-          encrypted_session: encryptedSession,
-          phone_hash: phoneHash,
-          sync_dms: syncDms,
-          sync_groups: syncGroups,
-          sync_channels: syncChannels,
-          updated_at: new Date().toISOString(),
-        })
-        .eq('user_id', user.id);
-    } else {
-      await supabase
-        .from('telegram_connections')
-        .insert({
-          user_id: user.id,
-          encrypted_session: encryptedSession,
-          phone_hash: phoneHash,
-          sync_dms: syncDms,
-          sync_groups: syncGroups,
-          sync_channels: syncChannels,
-        });
-    }
-
-    pendingAuths.delete(user.id);
-    await client.disconnect();
-
-    return NextResponse.json({
-      success: true,
-      message: 'Telegram connected successfully',
-    });
-  } catch (error) {
-    console.error('Telegram verification error:', error);
-    const message = error instanceof Error ? error.message : 'Failed to verify OTP';
-    return NextResponse.json({ error: message }, { status: 500 });
-  }
-}
-
+  const { code, ...choices } = parsed.data;
+  const encrypted_session = await finishLogin(user.id, code);
+  const { error } = await createAdminClient()
+    .from('telegram_connections')
+    .upsert({ user_id: user.id, encrypted_session, ...choices });
+  if (error) throw new Error(`Could not save the Telegram connection: ${error.message}`);
+  return NextResponse.json({ connected: true });
+});

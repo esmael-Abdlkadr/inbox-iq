@@ -1,0 +1,202 @@
+{
+  "Checkout page shows an error since this morning": {
+    "category": "CS",
+    "confidence": 1,
+    "reasoning": "The customer is reporting a critical technical error on the checkout page affecting their transactions.",
+    "entities": {
+      "intent": "Report a checkout payment error",
+      "urgency": "high",
+      "contacts": [
+        {
+          "name": "Priya Raman",
+          "email": "priya.raman@northwindlogistics.example",
+          "phone": "+1 555 0142",
+          "role": "Operations Lead"
+        }
+      ],
+      "companies": [
+        {
+          "name": "Northwind Logistics",
+          "industry": "",
+          "website": ""
+        }
+      ],
+      "action_items": [
+        "Investigate Error 502 on checkout page for account NW-2291",
+        "Call Priya Raman at +1 555 0142"
+      ],
+      "key_dates": [
+        "this morning at 8"
+      ],
+      "monetary_values": []
+    }
+  },
+  "Pricing for 25 seats": {
+    "category": "CRM",
+    "confidence": 1,
+    "reasoning": "The sender is asking for pricing, a demo, and discusses budget and seat count for a potential purchase.",
+    "entities": {
+      "intent": "Request pricing and a demo for 25 seats",
+      "urgency": "medium",
+      "contacts": [
+        {
+          "name": "Daniel Okafor",
+          "email": "daniel@brightleaf.example",
+          "phone": "",
+          "role": "Founder"
+        },
+        {
+          "name": "Lena Fischer",
+          "email": "",
+          "phone": "",
+          "role": "finance manager"
+        }
+      ],
+      "companies": [
+        {
+          "name": "Brightleaf Studio",
+          "industry": "design agency",
+          "website": ""
+        }
+      ],
+      "action_items": [
+        "Send pricing for 25 seats paid yearly",
+        "Schedule a short demo for Lena Fischer"
+      ],
+      "key_dates": [
+        "20 January"
+      ],
+      "monetary_values": [
+        "$6,000 a year"
+      ]
+    }
+  },
+  "Chat with Marta Silva": {
+    "category": "CS",
+    "confidence": 1,
+    "reasoning": "The customer is asking for help with a billing setting, which is a customer support question.",
+    "entities": {
+      "intent": "Find where to change invoice email address",
+      "urgency": "low",
+      "contacts": [
+        {
+          "name": "Marta Silva",
+          "email": "",
+          "phone": "",
+          "role": ""
+        }
+      ],
+      "companies": [],
+      "action_items": [
+        "Tell Marta Silva where to change the email address for invoices"
+      ],
+      "key_dates": [],
+      "monetary_values": []
+    }
+  },
+  "CONGRATULATIONS!!! You won a $1,000 gift card": {
+    "category": "Spam",
+    "confidence": 1,
+    "reasoning": "The message is a classic phishing scam promising an unearned gift card.",
+    "entities": {
+      "intent": "Claim a gift card",
+      "urgency": "high",
+      "contacts": [
+        {
+          "name": "Prize Department",
+          "email": "winner@claim-now-prize.example",
+          "phone": "",
+          "role": ""
+        }
+      ],
+      "companies": [],
+      "action_items": [],
+      "key_dates": [],
+      "monetary_values": [
+        "$1,000"
+      ]
+    }
+  },
+  "Charged twice in December": {
+    "category": "CS",
+    "confidence": 1,
+    "reasoning": "The customer is reporting a billing issue and asking for a refund.",
+    "entities": {
+      "intent": "Request refund for a double charge",
+      "urgency": "medium",
+      "contacts": [
+        {
+          "name": "Tom Becker",
+          "email": "tom.becker@riverside-clinic.example",
+          "phone": "",
+          "role": ""
+        }
+      ],
+      "companies": [
+        {
+          "name": "Riverside Clinic",
+          "industry": "",
+          "website": ""
+        }
+      ],
+      "action_items": [
+        "Check invoice 10457 for duplicate charges",
+        "Refund one of the $89 charges if verified"
+      ],
+      "key_dates": [
+        "2 December",
+        "3 December"
+      ],
+      "monetary_values": [
+        "$89"
+      ]
+    }
+  },
+  "Partners 2027": {
+    "category": "CRM",
+    "confidence": 0.95,
+    "reasoning": "The sender is proposing a reseller partnership and wants to schedule a call to discuss numbers.",
+    "entities": {
+      "intent": "Establish a reseller agreement",
+      "urgency": "medium",
+      "contacts": [
+        {
+          "name": "Kenji Mori",
+          "email": "",
+          "phone": "",
+          "role": ""
+        }
+      ],
+      "companies": [
+        {
+          "name": "Mori Education",
+          "industry": "",
+          "website": ""
+        }
+      ],
+      "action_items": [
+        "Schedule a call next Wednesday with Kenji Mori"
+      ],
+      "key_dates": [
+        "Next Wednesday"
+      ],
+      "monetary_values": []
+    }
+  },
+  "7 tricks to double your newsletter": {
+    "category": "Spam",
+    "confidence": 1,
+    "reasoning": "The message is a newsletter promoting content and a course, with an unsubscribe link.",
+    "entities": {
+      "intent": "Promote newsletter and course",
+      "urgency": "low",
+      "contacts": [],
+      "companies": [],
+      "action_items": [],
+      "key_dates": [],
+      "monetary_values": [
+        "30%"
+      ]
+    }
+  }
+}

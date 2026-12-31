@@ -1,0 +1,85 @@
+[
+  {
+    "hoursAgo": 1,
+    "source": "email",
+    "sender_name": "Priya Raman",
+    "sender_email": "priya.raman@northwindlogistics.example",
+    "subject": "Checkout page shows an error since this morning",
+    "body": "Hi team,\n\nSince about 8 this morning our customers cannot pay. The checkout page loads, but after they click Pay they get \"Error 502\". We have around 40 failed orders already, so this is urgent for us.\n\nOur account number is NW-2291. Please call me on +1 555 0142 as soon as someone is looking at it.\n\nPriya Raman\nOperations Lead, Northwind Logistics"
+  },
+  {
+    "hoursAgo": 3,
+    "source": "email",
+    "sender_name": "Daniel Okafor",
+    "sender_email": "daniel@brightleaf.example",
+    "subject": "Pricing for 25 seats",
+    "body": "Hello,\n\nWe are a team of 25 at Brightleaf Studio, a design agency. We tried your trial last week and liked it.\n\nCould you send a price for 25 seats, paid yearly? Our budget is about $6,000 a year. We want to decide before 20 January, and I would like a short demo for my partner Lena Fischer first. She is our finance manager.\n\nThanks,\nDaniel Okafor\nFounder, Brightleaf Studio"
+  },
+  {
+    "hoursAgo": 5,
+    "source": "telegram",
+    "chat_type": "dm",
+    "chat_name": "Marta Silva",
+    "sender_name": "Marta Silva",
+    "sender_email": "@martasilva_demo",
+    "sender_username": "martasilva_demo",
+    "subject": "Chat with Marta Silva",
+    "body": "Hey! Quick question, where do I change the email address for my invoices? I looked in Settings but only see my login email."
+  },
+  {
+    "hoursAgo": 9,
+    "source": "email",
+    "sender_name": "Prize Department",
+    "sender_email": "winner@claim-now-prize.example",
+    "subject": "CONGRATULATIONS!!! You won a $1,000 gift card",
+    "body": "Dear lucky customer,\n\nYour email was selected! Claim your $1,000 gift card in the next 24 hours. Just confirm your bank details at the link below.\n\nAct NOW, this offer ends tonight!"
+  },
+  {
+    "hoursAgo": 22,
+    "source": "email",
+    "sender_name": "Tom Becker",
+    "sender_email": "tom.becker@riverside-clinic.example",
+    "subject": "Charged twice in December",
+    "body": "Hello,\n\nI think we were charged twice for December. My card statement shows $89 on 2 December and again $89 on 3 December. Invoice number is 10457.\n\nCan you check and refund one of them, please?\n\nTom Becker\nRiverside Clinic"
+  },
+  {
+    "hoursAgo": 28,
+    "source": "telegram",
+    "chat_type": "group",
+    "chat_name": "Partners 2027",
+    "sender_name": "Kenji Mori",
+    "sender_email": "@kenji_demo",
+    "sender_username": "kenji_demo",
+    "subject": "Partners 2027",
+    "body": "We resell software to about 60 schools in Osaka. Would you be open to a reseller agreement? I can share our numbers in a call next Wednesday. My company is Mori Education."
+  },
+  {
+    "hoursAgo": 47,
+    "source": "email",
+    "sender_name": "The Weekly Growth",
+    "sender_email": "news@weeklygrowth.example",
+    "subject": "7 tricks to double your newsletter",
+    "body": "In this week's issue: 7 tricks to double your newsletter, why Tuesday is the best day to post, and a 30% discount on our course.\n\nYou receive this email because you signed up on our website. Unsubscribe."
+  },
+  {
+    "hoursAgo": 2,
+    "source": "email",
+    "sorted": false,
+    "sender_name": "Aisha Bello",
+    "sender_email": "aisha.bello@sunportfoods.example",
+    "subject": "Contract renewal, one question",
+    "body": "Hi,\n\nOur contract ends on 31 January and we want to renew for two years. Our legal team asks if the $14,500 yearly price stays the same, and if we can add 10 more users.\n\nCould you send the new contract by Friday?\n\nBest,\nAisha Bello\nProcurement Manager, Sunport Foods"
+  },
+  {
+    "hoursAgo": 6,
+    "source": "telegram",
+    "sorted": false,
+    "chat_type": "dm",
+    "chat_name": "Leo Grant",
+    "sender_name": "Leo Grant",
+    "sender_email": "@leogrant_demo",
+    "sender_username": "leogrant_demo",
+    "subject": "Chat with Leo Grant",
+    "body": "The export to Excel has been empty since the last update. I need the file for a board meeting tomorrow at 9. Can someone help today?"
+  }
+]

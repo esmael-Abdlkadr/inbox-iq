@@ -1,108 +1,65 @@
-'use client';
+import { CategoryBadge } from '@/components/category-badge';
+import { LoginButtons } from '@/components/login-buttons';
+import { Logo } from '@/components/logo';
+import messages from '@/lib/demo/messages.json';
+import results from '@/lib/demo/results.json';
+import type { Analysis } from '@/types';
 
-import { useState } from 'react';
-import { createClient } from '@/lib/supabase/client';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Zap, Mail, Loader2 } from 'lucide-react';
+const SAMPLE = 'Pricing for 25 seats';
+const CODE = 'https://github.com/esmael-Abdlkadr/inbox-iq';
 
-export default function LoginPage() {
-  const [isLoading, setIsLoading] = useState(false);
-  const supabase = createClient();
-
-  const handleGoogleLogin = async () => {
-    setIsLoading(true);
-    try {
-      await supabase.auth.signInWithOAuth({
-        provider: 'google',
-        options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
-          scopes: 'email profile',
-        },
-      });
-    } catch (error) {
-      console.error('Login error:', error);
-      setIsLoading(false);
-    }
-  };
+export default async function LoginPage({ searchParams }: PageProps<'/login'>) {
+  const failed = (await searchParams).error !== undefined;
+  const message = messages.find(({ subject }) => subject === SAMPLE)!;
+  const { category, entities } = (results as Record<string, Analysis>)[SAMPLE];
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-blue-600/5" />
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl" />
-      
-      <Card className="w-full max-w-md glass border-primary/20 relative z-10">
-        <CardHeader className="text-center space-y-4">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary shadow-lg shadow-primary/25">
-            <Zap className="h-8 w-8 text-primary-foreground" />
-          </div>
-          <div>
-            <CardTitle className="text-3xl font-bold">InboxIQ</CardTitle>
-            <CardDescription className="text-base mt-2">
-              AI-Powered Email Intelligence Platform
-            </CardDescription>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="space-y-3">
-            <div className="flex items-center gap-3 text-sm text-muted-foreground">
-              <div className="h-8 w-8 rounded-lg bg-blue-500/20 flex items-center justify-center">
-                <Mail className="h-4 w-4 text-blue-400" />
-              </div>
-              <span>Automatically classify emails as CRM, Support, or Spam</span>
-            </div>
-            <div className="flex items-center gap-3 text-sm text-muted-foreground">
-              <div className="h-8 w-8 rounded-lg bg-green-500/20 flex items-center justify-center">
-                <Zap className="h-4 w-4 text-green-400" />
-              </div>
-              <span>Extract contacts, companies, and action items</span>
-            </div>
-            <div className="flex items-center gap-3 text-sm text-muted-foreground">
-              <div className="h-8 w-8 rounded-lg bg-purple-500/20 flex items-center justify-center">
-                <Zap className="h-4 w-4 text-purple-400" />
-              </div>
-              <span>Powered by Google Gemini AI - completely free</span>
-            </div>
-          </div>
-
-          <Button
-            onClick={handleGoogleLogin}
-            disabled={isLoading}
-            className="w-full h-12 text-base gap-3 bg-white text-black hover:bg-gray-100"
-          >
-            {isLoading ? (
-              <Loader2 className="h-5 w-5 animate-spin" />
-            ) : (
-              <svg className="h-5 w-5" viewBox="0 0 24 24">
-                <path
-                  fill="currentColor"
-                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                />
-              </svg>
-            )}
-            {isLoading ? 'Signing in...' : 'Continue with Google'}
-          </Button>
-
-          <p className="text-xs text-center text-muted-foreground">
-            By continuing, you agree to our Terms of Service and Privacy Policy
+    <div className="mx-auto flex min-h-screen max-w-6xl flex-col px-5 sm:px-8">
+      <header className="flex items-center justify-between py-6">
+        <Logo />
+        <a href={CODE} className="text-sm text-muted-foreground hover:text-foreground">
+          Code
+        </a>
+      </header>
+      <main className="grid flex-1 items-center gap-12 py-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+        <div>
+          <h1 className="text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl">
+            Know what every message wants before you open it.
+          </h1>
+          <p className="mt-5 mb-8 max-w-md text-lg leading-relaxed text-muted-foreground">
+            Inbox IQ reads emails and Telegram messages, sorts them into sales, support and spam, and writes down
+            who, what and when.
           </p>
-        </CardContent>
-      </Card>
+          <LoginButtons google={process.env.NEXT_PUBLIC_GOOGLE_SIGN_IN === 'true'} />
+          <p className="mt-4 text-sm text-muted-foreground">
+            You get an inbox with made-up messages. It is deleted after 2 days.
+          </p>
+          {failed && <p className="mt-4 text-sm text-destructive">Sign-in did not work. Please try again.</p>}
+        </div>
+
+        <figure className="overflow-hidden rounded-2xl border bg-card shadow-[0_24px_60px_-30px_rgba(21,26,36,0.35)]">
+          <div className="p-6 sm:p-7">
+            <p className="text-sm text-muted-foreground">{message.sender_name}</p>
+            <p className="mt-0.5 font-semibold">{message.subject}</p>
+            <p className="mt-3 line-clamp-6 text-sm leading-relaxed whitespace-pre-line text-muted-foreground">
+              {message.body}
+            </p>
+          </div>
+          <figcaption className="border-t bg-background p-6 text-sm sm:p-7">
+            <CategoryBadge category={category} />
+            <dl className="mt-4 grid grid-cols-[5rem_1fr] gap-x-4 gap-y-2">
+              <dt className="text-muted-foreground">To do</dt>
+              <dd>{entities.action_items.join('. ')}</dd>
+              <dt className="text-muted-foreground">People</dt>
+              <dd>{entities.contacts.map(({ name }) => name).join(', ')}</dd>
+              <dt className="text-muted-foreground">Date</dt>
+              <dd>{entities.key_dates.join(', ')}</dd>
+              <dt className="text-muted-foreground">Budget</dt>
+              <dd>{entities.monetary_values.join(', ')}</dd>
+            </dl>
+          </figcaption>
+        </figure>
+      </main>
     </div>
   );
 }
-
-
