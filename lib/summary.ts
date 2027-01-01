@@ -8,27 +8,49 @@ export const CATEGORY_LABELS: Record<MessageCategory, string> = {
 
 export const CATEGORIES = Object.keys(CATEGORY_LABELS) as MessageCategory[];
 
-export interface Count {
-  name: string;
-  count: number;
+export const BINS = ['all', 'CRM', 'CS', 'Spam', 'new', 'later', 'done'] as const;
+export type Bin = (typeof BINS)[number];
+
+export const BIN_LABELS: Record<Bin, string> = {
+  all: 'To clear',
+  ...CATEGORY_LABELS,
+  new: 'Not read yet',
+  later: 'Later',
+  done: 'Done',
+};
+
+type Placed = Pick<Message, 'category' | 'status' | 'snoozed_until'>;
+
+const isLater = ({ snoozed_until }: Placed, now: number) =>
+  snoozed_until !== null && new Date(snoozed_until).getTime() > now;
+
+export function isInBin(message: Placed, bin: Bin, now = Date.now()): boolean {
+  if (bin === 'done') return message.status === 'done';
+  if (message.status === 'done') return false;
+  if (bin === 'later') return isLater(message, now);
+  if (isLater(message, now)) return false;
+  if (bin === 'all') return true;
+  return bin === 'new' ? message.category === null : message.category === bin;
 }
 
-export function countCategories(messages: Pick<Message, 'category'>[]): Record<MessageCategory, number> {
-  const counts = { CRM: 0, CS: 0, Spam: 0 };
-  for (const { category } of messages) if (category) counts[category] += 1;
-  return counts;
+export function countBins(messages: Placed[], now = Date.now()): Record<Bin, number> {
+  const counts = BINS.map((bin) => [bin, messages.filter((message) => isInBin(message, bin, now)).length]);
+  return Object.fromEntries(counts);
 }
 
-export function needsAttention<T extends Pick<Message, 'category' | 'entities'>>(messages: T[]): T[] {
-  return messages.filter(({ category, entities }) => category !== 'Spam' && entities?.urgency === 'high');
-}
+export const toBin = (name: unknown): Bin => BINS.find((bin) => bin === name) ?? 'all';
 
-export function countNames(names: string[]): Count[] {
-  const counts = new Map<string, number>();
-  for (const name of names) counts.set(name, (counts.get(name) ?? 0) + 1);
-  return [...counts]
-    .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+const URGENCY_ORDER = { high: 0, medium: 1, low: 3 };
+
+type Ordered = Pick<Message, 'reading' | 'category' | 'created_at'>;
+
+const rank = ({ category, reading }: Ordered) => {
+  if (category === 'Spam') return 4;
+  return reading ? URGENCY_ORDER[reading.urgency] : 2;
+};
+
+export function byUrgency<T extends Ordered>(messages: T[]): T[] {
+  return [...messages].sort((a, b) => rank(a) - rank(b) || b.created_at.localeCompare(a.created_at));
 }
 
 export function matches(message: Message, words: string): boolean {
@@ -40,8 +62,8 @@ export function matches(message: Message, words: string): boolean {
 
 export function timeAgo(date: string, now = Date.now()): string {
   const minutes = Math.max(0, Math.floor((now - new Date(date).getTime()) / 60_000));
-  if (minutes < 1) return 'just now';
-  if (minutes < 60) return `${minutes} min ago`;
-  if (minutes < 60 * 24) return `${Math.floor(minutes / 60)} h ago`;
-  return `${Math.floor(minutes / (60 * 24))} d ago`;
+  if (minutes < 1) return 'now';
+  if (minutes < 60) return `${minutes} min`;
+  if (minutes < 60 * 24) return `${Math.floor(minutes / 60)} h`;
+  return `${Math.floor(minutes / (60 * 24))} d`;
 }

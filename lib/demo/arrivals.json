@@ -1,0 +1,50 @@
+[
+  {
+    "source": "email",
+    "sender_name": "Nora Lind",
+    "sender_email": "nora@harborhotels.example",
+    "subject": "Order system for three hotels",
+    "body": "Hello,\n\nI manage three hotels for Harbor Hotels. We want to change our order system before {day+45} and have about $12,000 for it. Can you show us a demo on Tuesday?\n\nNora Lind"
+  },
+  {
+    "source": "telegram",
+    "chat_type": "dm",
+    "chat_name": "Sam Rivera",
+    "sender_name": "Sam Rivera",
+    "sender_email": "@samrivera_demo",
+    "sender_username": "samrivera_demo",
+    "subject": "Chat with Sam Rivera",
+    "body": "I changed my password yesterday and now I cannot log in at all. We open the bakery at 7 tomorrow and need the order list before that. Please help!"
+  },
+  {
+    "source": "email",
+    "sender_name": "Parcel Service",
+    "sender_email": "delivery@parcel-check.example",
+    "subject": "Your parcel is waiting",
+    "body": "Your parcel could not be delivered. Pay the fee of $1.99 with your card in the next 2 hours or it will be sent back. Click here to pay."
+  },
+  {
+    "source": "email",
+    "sender_name": "Grace Mwangi",
+    "sender_email": "grace@savannacrafts.example",
+    "subject": "Cancel one seat",
+    "body": "Hi,\n\nOne person left our team, so we only need 7 seats from {day+14}, not 8. Our account is SC-118. Do we get money back for the rest of the year?\n\nGrace Mwangi\nSavanna Crafts"
+  },
+  {
+    "source": "email",
+    "sender_name": "Owen Clarke",
+    "sender_email": "owen@clarkebooks.example",
+    "subject": "Moving from another tool",
+    "body": "Hello,\n\nWe run four bookshops and pay $310 a month for our order tool. Could you move our 2,000 products over for us? If yes, we would like to start on {day+20} with 12 seats.\n\nOwen Clarke\nClarke Books"
+  },
+  {
+    "source": "telegram",
+    "chat_type": "channel",
+    "chat_name": "Crypto Signals Pro",
+    "sender_name": "Crypto Signals Pro",
+    "sender_email": "@cryptosignals_demo",
+    "sender_username": "cryptosignals_demo",
+    "subject": "Crypto Signals Pro",
+    "body": "Our members made 340% last week. Join the VIP group today, only 5 places left. Send $50 to start."
+  }
+]

@@ -1,0 +1,129 @@
+import { ArrowRight } from 'lucide-react';
+import { Floor } from '@/components/floor';
+import { Logo } from '@/components/logo';
+import { OpenDesk } from '@/components/open-desk';
+import { Scores } from '@/components/scores';
+import { readSamples } from '@/lib/demo/samples';
+import { report } from '@/lib/quality/report';
+import { createClient } from '@/lib/supabase/server';
+
+const CODE = 'https://github.com/esmael-Abdlkadr/inbox-iq';
+const WIDE = 'mx-auto w-full max-w-[128rem] px-4 sm:px-8 2xl:px-12';
+
+export default async function FrontPage({ searchParams }: PageProps<'/'>) {
+  const failed = (await searchParams).error !== undefined;
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  const signedIn = data.user !== null;
+  const google = process.env.NEXT_PUBLIC_GOOGLE_SIGN_IN === 'true';
+
+  return (
+    <>
+      <header className={`${WIDE} flex h-20 items-center justify-between`}>
+        <Logo />
+        <nav className="flex items-center gap-6 font-medium" aria-label="Page">
+          <a href="#teach" className="hidden underline-offset-4 hover:underline sm:block">
+            Teach it
+          </a>
+          <a href="#tested" className="hidden underline-offset-4 hover:underline sm:block">
+            How good is it?
+          </a>
+          <a href={CODE} className="underline-offset-4 hover:underline">
+            Code
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <div className={`${WIDE} pt-4 pb-8 sm:pt-8 sm:pb-10`}>
+          <h1 className="text-[2.75rem] leading-[1.02] tracking-[-0.02em] sm:text-7xl 2xl:text-[5.25rem]">
+            It reads your messages and shows its work.
+          </h1>
+          <div className="mt-5 flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+            <p className="max-w-[60ch] text-lg leading-relaxed sm:text-xl">
+              Inbox IQ sorts emails and Telegram messages, marks every fact in the letter, and writes a reply from your
+              own notes. What it does not know stays blank.
+            </p>
+            <div>
+              <OpenDesk signedIn={signedIn} google={google} />
+              {failed && <p className="mt-3 font-medium">Sign-in did not work. Please try again.</p>}
+            </div>
+          </div>
+        </div>
+
+        <section aria-label="Try it here" className="bg-rail py-6 sm:py-8">
+          <div className={WIDE}>
+            <Floor samples={readSamples()} />
+            <p className="mt-6 text-soft">
+              Made-up letters, read by the real AI. Everything in orange was written or marked by the AI.
+            </p>
+          </div>
+        </section>
+
+        <section id="teach" className={`${WIDE} grid items-center gap-x-20 gap-y-10 py-20 lg:grid-cols-2 lg:py-28`}>
+          <div>
+            <h2 className="text-4xl sm:text-5xl">Move one letter. It learns the rule.</h2>
+            <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-soft">
+              When the AI puts a letter in the wrong group, you move it. The AI writes down why, in plain English, and
+              shows which other letters would move too. Nothing changes until you switch the rule on.
+            </p>
+          </div>
+          <Lesson />
+        </section>
+
+        <section id="tested" className="bg-letter py-20 lg:py-28">
+          <div className={WIDE}>
+            <h2 className="text-4xl sm:text-5xl">Tested on {report.letters} letters, mistakes included.</h2>
+            <p className="mt-4 mb-12 max-w-[62ch] text-lg leading-relaxed text-soft">
+              The same AI read {report.letters} made-up letters with a known right answer. It is a small test. On the
+              demo desk you can open every letter and check the result.
+            </p>
+            <Scores />
+          </div>
+        </section>
+
+        <section className={`${WIDE} flex flex-wrap items-end justify-between gap-x-16 gap-y-8 py-20 lg:py-28`}>
+          <div>
+            <h2 className="text-4xl sm:text-5xl">Clear a desk full of letters.</h2>
+            <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-soft">
+              The demo gives you your own inbox of a made-up company. It is deleted after 2 days, or when you sign out.
+            </p>
+          </div>
+          <OpenDesk signedIn={signedIn} />
+        </section>
+      </main>
+
+      <footer className="border-t border-line">
+        <div className={`${WIDE} flex flex-wrap justify-between gap-x-12 gap-y-3 py-8 text-soft`}>
+          <p>Next.js, TypeScript, Supabase, LangChain and Google Gemini.</p>
+          <a href={CODE} className="underline underline-offset-4 hover:text-ink">
+            Read the code
+          </a>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+function Lesson() {
+  return (
+    <ol className="space-y-3">
+      <li className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl bg-letter px-5 py-4">
+        <span className="font-medium">Free review of your website</span>
+        <span className="ml-auto flex items-center gap-2 text-soft">
+          Sales <ArrowRight className="size-4" role="img" aria-label="moved to" />
+          <span className="font-medium text-ink">Spam</span>
+        </span>
+      </li>
+      <li className="rounded-xl bg-letter px-5 py-4">
+        <p className="text-soft">The rule the AI wrote</p>
+        <p className="mt-1 text-xl font-medium text-machine-ink">
+          Unsolicited emails from agencies offering website reviews or marketing services are spam.
+        </p>
+      </li>
+      <li className="rounded-xl border-2 border-dashed border-line px-5 py-4">
+        New letters like this go to Spam by themselves.
+      </li>
+    </ol>
+  );
+}

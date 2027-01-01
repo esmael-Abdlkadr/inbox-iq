@@ -6,7 +6,9 @@ import { createAdminClient } from '@/lib/supabase/admin';
 
 const LIMITS = {
   demo: { visitor: 6, everyone: 150, label: 'demo inboxes' },
-  sort: { visitor: 15, everyone: 200, label: 'AI sorts' },
+  sort: { visitor: 20, everyone: 250, label: 'AI readings' },
+  reply: { visitor: 12, everyone: 150, label: 'AI replies' },
+  rule: { visitor: 10, everyone: 100, label: 'AI rule checks' },
 };
 
 function visitorKey(request: Request): string {

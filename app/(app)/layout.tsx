@@ -1,22 +1,20 @@
 import { redirect } from 'next/navigation';
-import { Nav } from '@/components/nav';
+import { TopBar } from '@/components/top-bar';
 import { createClient } from '@/lib/supabase/server';
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
-  if (!data.user) redirect('/login');
+  if (!data.user) redirect('/');
 
   const guest = data.user.is_anonymous;
   return (
-    <div className="min-h-screen">
-      <Nav
-        name={guest ? 'Guest' : (data.user.user_metadata.full_name ?? data.user.email ?? 'You')}
-        note={guest ? 'Deleted after 2 days' : 'Signed in'}
+    <div className="flex min-h-dvh flex-col max-sm:pb-16 lg:h-dvh">
+      <TopBar
+        name={guest ? 'You work at' : (data.user.user_metadata.full_name ?? data.user.email ?? 'You')}
+        note={guest ? 'Fernhill, a made-up company' : 'Signed in'}
       />
-      <main className="lg:pl-56">
-        <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:py-9">{children}</div>
-      </main>
+      <main className="flex min-h-0 flex-1 flex-col lg:overflow-y-auto">{children}</main>
     </div>
   );
 }

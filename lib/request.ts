@@ -1,4 +1,4 @@
-export async function request<Result>(path: string, method: 'POST' | 'DELETE', body?: unknown): Promise<Result> {
+export async function request<Result>(path: string, method: 'POST' | 'PUT' | 'PATCH' | 'DELETE', body?: unknown): Promise<Result> {
   const response = await fetch(path, {
     method,
     headers: body ? { 'Content-Type': 'application/json' } : undefined,

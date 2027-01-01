@@ -3,9 +3,8 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { Button, buttonStyle } from '@/components/button';
+import { Field, Input } from '@/components/field';
 import { request } from '@/lib/request';
 import type { SyncResult } from '@/lib/sync';
 import { useAction } from '@/lib/use-action';
@@ -34,10 +33,10 @@ function ConnectedButtons({ service }: { service: 'gmail' | 'telegram' }) {
   const { sync, disconnect } = useSync(service);
   return (
     <div className="flex flex-wrap gap-2">
-      <Button onClick={sync.run} disabled={sync.busy}>
+      <Button onClick={sync.run} busy={sync.busy}>
         {sync.busy ? 'Getting messages' : 'Get new messages'}
       </Button>
-      <Button onClick={disconnect.run} disabled={disconnect.busy} variant="outline">
+      <Button onClick={disconnect.run} disabled={disconnect.busy} look="plain">
         Disconnect
       </Button>
     </div>
@@ -47,9 +46,9 @@ function ConnectedButtons({ service }: { service: 'gmail' | 'telegram' }) {
 export function GmailConnection({ connected }: { connected: boolean }) {
   if (connected) return <ConnectedButtons service="gmail" />;
   return (
-    <Button asChild>
-      <a href="/api/gmail/auth">Connect Gmail</a>
-    </Button>
+    <a href="/api/gmail/auth" className={buttonStyle()}>
+      Connect Gmail
+    </a>
   );
 }
 
@@ -73,8 +72,9 @@ export function TelegramConnection({ connected }: { connected: boolean }) {
   if (!codeSent) {
     return (
       <div className="max-w-xs space-y-3">
-        <Label htmlFor="phone">Phone number with country code</Label>
-        <Input id="phone" type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} />
+        <Field label="Phone number with country code">
+          <Input type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} />
+        </Field>
         <Button onClick={send.run} disabled={send.busy || !phone}>
           Send me a code
         </Button>
@@ -83,13 +83,14 @@ export function TelegramConnection({ connected }: { connected: boolean }) {
   }
   return (
     <div className="max-w-xs space-y-3">
-      <Label htmlFor="code">Code from Telegram</Label>
-      <Input id="code" inputMode="numeric" value={code} onChange={(event) => setCode(event.target.value)} />
+      <Field label="Code from Telegram">
+        <Input inputMode="numeric" value={code} onChange={(event) => setCode(event.target.value)} />
+      </Field>
       {CHOICES.map(({ key, label }) => (
-        <label key={key} className="flex items-center gap-2 text-sm">
+        <label key={key} className="flex items-center gap-2">
           <input
             type="checkbox"
-            className="size-4 accent-primary"
+            className="size-4 accent-ink"
             checked={choices[key]}
             onChange={(event) => setChoices({ ...choices, [key]: event.target.checked })}
           />
