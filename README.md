@@ -15,6 +15,12 @@ Or play first, without a desk:
 
 ![The desk, with a letter, its facts and a reply](docs/desk.png)
 
+## Watch the video
+
+[![Watch the video](docs/video.jpg)](https://inbox-iq-rho.vercel.app/inbox-iq.mp4)
+
+Eight and a half minutes, with a computer voice and text on the screen. The app in it is real, and the letters are made up.
+
 ## What it does
 
 - **Sorts letters** into sales, support and spam, and says what the sender wants.

@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { buttonStyle } from '@/components/button';
+import { Film } from '@/components/film';
 import { Floor } from '@/components/floor';
 import { OpenDesk } from '@/components/open-desk';
 import { SafeRoom } from '@/components/safe-room';
@@ -50,6 +51,19 @@ export default async function FrontPage({ searchParams }: PageProps<'/'>) {
         </section>
 
         <SafeRoom />
+
+        <section
+          id="video"
+          className={`${WIDE} grid items-center gap-x-16 gap-y-8 py-20 lg:py-28 xl:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)]`}
+        >
+          <div>
+            <h2 className="text-4xl sm:text-5xl">Watch it work.</h2>
+            <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-soft">
+              Every part of Inbox IQ, step by step, with a voice and text on the screen.
+            </p>
+          </div>
+          <Film />
+        </section>
 
         <section aria-label="Trick or real?" className={`${WIDE} grid items-center gap-x-20 gap-y-10 py-20 lg:grid-cols-2 lg:py-28`}>
           <div>

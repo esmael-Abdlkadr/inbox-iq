@@ -27,5 +27,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api|auth|.*opengraph-image|_next/static|_next/image|.*\\.(?:svg|png|ico)$).*)'],
+  matcher: ['/((?!api|auth|.*opengraph-image|_next/static|_next/image|.*\\.(?:svg|png|ico|jpg|mp4)$).*)'],
 };
