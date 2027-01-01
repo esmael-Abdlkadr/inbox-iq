@@ -74,6 +74,12 @@ export interface Message extends IncomingMessage {
   answer: string | null;
   handled_at: string | null;
   moved_by_you: boolean;
+  reply_to: string | null;
   processed_at: string | null;
   created_at: string;
+}
+
+export interface BriefLine {
+  text: string;
+  letters: string[];
 }

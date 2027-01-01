@@ -13,7 +13,7 @@ interface Changed {
 const showError = (error: unknown) =>
   toast.error(error instanceof Error ? error.message : 'Something went wrong. Please try again.');
 
-export function useDesk(initial: Message[]) {
+export function useDesk(initial: Message[], isDemo: boolean) {
   const router = useRouter();
   const [messages, setMessages] = useState(initial);
   const [readingId, setReadingId] = useState<string | null>(null);
@@ -65,6 +65,17 @@ export function useDesk(initial: Message[]) {
     }
   }
 
+  async function letThemAnswer(message: Message, open: (id: string) => void) {
+    try {
+      const { message: answer } = await request<Changed>(`/api/messages/${message.id}/talk`, 'POST');
+      setMessages((all) => [answer, ...all]);
+      toast(`${message.sender_name} wrote back.`, { action: { label: 'Open', onClick: () => open(answer.id) } });
+      await read(answer.id);
+    } catch (error) {
+      console.info('No answer came back:', error instanceof Error ? error.message : error);
+    }
+  }
+
   return {
     messages,
     readingId,
@@ -87,14 +98,15 @@ export function useDesk(initial: Message[]) {
       }
     },
 
-    async finish(message: Message) {
-      if (await patch(message, { status: 'done' })) offerUndo('Marked as done.', message);
+    async finish(message: Message, isQuiet = false) {
+      if ((await patch(message, { status: 'done' })) && !isQuiet) offerUndo('Marked as done.', message);
     },
 
     reopen,
 
-    async snooze(message: Message, until: Date, label: string) {
-      if (await patch(message, { snoozed_until: until.toISOString() })) offerUndo(`It comes back ${label}.`, message);
+    async snooze(message: Message, until: Date, label: string, isQuiet = false) {
+      const saved = await patch(message, { snoozed_until: until.toISOString() });
+      if (saved && !isQuiet) offerUndo(`It comes back ${label}.`, message);
     },
 
     move: (message: Message, category: MessageCategory) => patch(message, { category }),
@@ -111,7 +123,22 @@ export function useDesk(initial: Message[]) {
       }
     },
 
-    async approve(message: Message, text: string, learned: string[]) {
+    async change(message: Message, text: string, wish: string) {
+      setWritingId(message.id);
+      try {
+        const { message: changed } = await request<Changed>(`/api/messages/${message.id}/reply/change`, 'POST', {
+          text,
+          wish,
+        });
+        replace([changed]);
+      } catch (error) {
+        showError(error);
+      } finally {
+        setWritingId(null);
+      }
+    },
+
+    async approve(message: Message, text: string, learned: string[], isQuiet = false, open?: (id: string) => void) {
       const saved = await change(
         message,
         { answer: text, status: 'done' },
@@ -119,8 +146,9 @@ export function useDesk(initial: Message[]) {
         'PUT',
         { text }
       );
-      if (!saved) return;
+      if (!saved || isQuiet) return;
       offerUndo('Reply approved.', message);
+      if (isDemo && open) void letThemAnswer(message, open);
       await Promise.all(learned.map((text) => request('/api/notes', 'POST', { text: text.slice(0, 300) }))).catch(
         showError
       );

@@ -17,6 +17,7 @@
   --breakpoint-3xl: 137.5rem;
   --animate-scan: scan 1.1s var(--ease-belt) infinite;
   --animate-print: print 450ms var(--ease-belt);
+  --animate-feed: feed 1.1s var(--ease-belt);
   --animate-land: land 280ms var(--ease-belt);
 }
 
@@ -28,6 +29,11 @@
 @keyframes print {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes feed {
+  from { transform: translateY(-100%); }
+  to { transform: none; }
 }
 
 @keyframes land {

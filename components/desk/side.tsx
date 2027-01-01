@@ -22,6 +22,7 @@ interface Props {
   onPickFact: (index: number | null) => void;
   onStay: () => void;
   onLeave: () => void;
+  onOpen: (id: string) => void;
 }
 
 const BAR =
@@ -40,7 +41,7 @@ function morningIn(days: number): Date {
   return date;
 }
 
-export function Side({ desk, message, tab, isOpen, isDemo, activeFact, onPickFact, onStay, onLeave }: Props) {
+export function Side({ desk, message, tab, isOpen, isDemo, activeFact, onPickFact, onStay, onLeave, onOpen }: Props) {
   const [moved, setMoved] = useState<MessageCategory | null>(null);
   const isReading = desk.readingId === message.id;
 
@@ -84,7 +85,7 @@ export function Side({ desk, message, tab, isOpen, isDemo, activeFact, onPickFac
           )}
         </div>
         <div className={cn(tab !== 'reply' && 'max-lg:hidden')}>
-          <Reply desk={desk} message={message} isDemo={isDemo} onLeave={onLeave} />
+          <Reply desk={desk} message={message} isDemo={isDemo} onLeave={onLeave} onOpen={onOpen} />
         </div>
       </div>
       <Actions desk={desk} message={message} onLeave={onLeave} />
@@ -107,7 +108,7 @@ function ReadFirst({ busy, onRead }: { busy: boolean; onRead: () => void }) {
   );
 }
 
-function Reply({ desk, message, isDemo, onLeave }: Pick<Props, 'desk' | 'message' | 'isDemo' | 'onLeave'>) {
+function Reply({ desk, message, isDemo, onLeave, onOpen }: Pick<Props, 'desk' | 'message' | 'isDemo' | 'onLeave' | 'onOpen'>) {
   if (message.answer) return <Answer message={message} />;
   if (!message.category) return <p className="text-soft lg:hidden">Read the letter first. Then the AI can write a reply.</p>;
   if (message.category === 'Spam') {
@@ -133,13 +134,14 @@ function Reply({ desk, message, isDemo, onLeave }: Pick<Props, 'desk' | 'message
         key={message.draft.text}
         draft={message.draft}
         busy={isWriting}
-        note={isDemo ? 'Nothing is sent from the demo.' : message.telegram_msg_id ? 'It is sent in Telegram.' : 'You send it from your mail app.'}
+        note={isDemo ? 'Nothing is sent. The made-up customer answers you.' : message.telegram_msg_id ? 'It is sent in Telegram.' : 'You send it from your mail app.'}
         canLearn
         stickyActions
         onWriteAgain={() => desk.write(message)}
+        onChange={(text, wish) => desk.change(message, text, wish)}
         onApprove={(text, learned) => {
           onLeave();
-          void desk.approve(message, text, learned);
+          void desk.approve(message, text, learned, false, onOpen);
         }}
       />
     </div>

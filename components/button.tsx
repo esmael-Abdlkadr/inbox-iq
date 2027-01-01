@@ -4,6 +4,8 @@ import { cn } from '@/lib/utils';
 const LOOKS = {
   dark: 'bg-ink text-letter hover:bg-ink/85',
   plain: 'bg-letter text-ink ring-1 ring-line ring-inset hover:bg-floor',
+  light: 'bg-letter text-ink hover:bg-letter/85 focus-visible:outline-letter',
+  outline: 'text-letter ring-1 ring-letter/50 ring-inset hover:bg-letter/10 focus-visible:outline-letter',
   quiet: 'text-soft hover:bg-ink/5 hover:text-ink',
 };
 

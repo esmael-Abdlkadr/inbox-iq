@@ -6,6 +6,7 @@ import { Button } from '@/components/button';
 import { Textarea } from '@/components/field';
 import { CHECK, hasBlanks, readReply, sentenceAround, type Blank, type ReplyPart } from '@/lib/blanks';
 import { cn } from '@/lib/utils';
+import { LANGUAGE_NAMES, WISH_NAMES, WISHES } from '@/lib/wishes';
 import type { Draft } from '@/types';
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
   note: string;
   onApprove: (text: string, learned: string[]) => void;
   onWriteAgain?: () => void;
+  onChange?: (text: string, wish: string) => void;
   canLearn?: boolean;
   stickyActions?: boolean;
 }
@@ -38,7 +40,7 @@ const toText = (parts: Part[]) =>
     })
     .join('');
 
-export function ReplyEditor({ draft, busy, note, onApprove, onWriteAgain, canLearn = false, stickyActions = false }: Props) {
+export function ReplyEditor({ draft, busy, note, onApprove, onWriteAgain, onChange, canLearn = false, stickyActions = false }: Props) {
   const [parts, setParts] = useState(() => toParts(draft.text));
   const [editing, setEditing] = useState<string | null>(null);
   const [remember, setRemember] = useState(false);
@@ -65,7 +67,7 @@ export function ReplyEditor({ draft, busy, note, onApprove, onWriteAgain, canLea
     <section aria-label="Reply">
       <div className="rounded-xl bg-letter">
         {editing === null ? (
-          <div className="px-5 pt-5 pb-6 text-[1.0625rem] leading-[1.9] whitespace-pre-wrap text-machine-ink">
+          <div dir="auto" className="px-5 pt-5 pb-6 text-[1.0625rem] leading-[1.9] whitespace-pre-wrap text-machine-ink">
             {parts.map((part, index) =>
               part.type === 'words' ? (
                 part.text
@@ -77,6 +79,7 @@ export function ReplyEditor({ draft, busy, note, onApprove, onWriteAgain, canLea
         ) : (
           <Textarea
             aria-label="Text of the reply"
+            dir="auto"
             value={editing}
             onChange={(event) => setEditing(event.target.value)}
             className="min-h-64 px-5 py-5 text-[1.0625rem]"
@@ -93,6 +96,7 @@ export function ReplyEditor({ draft, busy, note, onApprove, onWriteAgain, canLea
               Write again
             </Button>
           )}
+          {onChange && <Wishes busy={busy} onPick={(wish) => onChange(editing ?? toText(parts), wish)} />}
         </div>
       </div>
 
@@ -124,6 +128,32 @@ export function ReplyEditor({ draft, busy, note, onApprove, onWriteAgain, canLea
         <p className="text-soft">{note}</p>
       </div>
     </section>
+  );
+}
+
+function Wishes({ busy, onPick }: { busy: boolean; onPick: (wish: string) => void }) {
+  return (
+    <div role="group" aria-label="Change the reply" className="flex flex-wrap items-center gap-1">
+      {WISH_NAMES.map((wish) => (
+        <Button key={wish} look="quiet" size="small" disabled={busy} onClick={() => onPick(wish)}>
+          {WISHES[wish].label}
+        </Button>
+      ))}
+      <select
+        aria-label="In another language"
+        value=""
+        disabled={busy}
+        onChange={(event) => onPick(event.target.value)}
+        className="h-9 cursor-pointer rounded-lg bg-transparent px-2 text-[0.9375rem] font-medium text-soft hover:bg-ink/5 hover:text-ink disabled:opacity-45"
+      >
+        <option value="" disabled>
+          Translate
+        </option>
+        {LANGUAGE_NAMES.map((name) => (
+          <option key={name}>{name}</option>
+        ))}
+      </select>
+    </div>
   );
 }
 

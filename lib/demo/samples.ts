@@ -27,6 +27,7 @@ export function readSamples(): Message[] {
       answer: null,
       handled_at: null,
       moved_by_you: false,
+      reply_to: null,
       processed_at: received,
       created_at: received,
     };

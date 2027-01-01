@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowLeft, Inbox, ScanLine, Search } from 'lucide-react';
+import { ArrowLeft, Inbox, MessageCircleQuestion, ScanLine, Search, Sunrise, Zap } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Button, buttonStyle } from '@/components/button';
@@ -8,9 +8,12 @@ import { Input } from '@/components/field';
 import { BIN_LABELS, BINS, byUrgency, countBins, isInBin, matches, toBin, type Bin } from '@/lib/summary';
 import { cn } from '@/lib/utils';
 import type { Message } from '@/types';
+import { Ask } from './ask';
 import { Letter } from './letter';
 import { Queue } from './queue';
 import { Side } from './side';
+import { Speed } from './speed';
+import { useAsk } from './use-ask';
 import { useDesk } from './use-desk';
 
 interface Props {
@@ -27,14 +30,19 @@ const TABS = [
 ] as const;
 export type Tab = (typeof TABS)[number]['key'];
 
+type Panel = 'ask' | 'speed';
+type Tool = Panel | 'brief';
+
 export function Desk({ initial, firstBin, firstId, isDemo }: Props) {
-  const desk = useDesk(initial);
+  const desk = useDesk(initial, isDemo);
   const first = initial.find(({ id }) => id === firstId);
   const [bin, setBin] = useState<Bin>(() => (first && !isInBin(first, toBin(firstBin)) ? homeOf(first) : toBin(firstBin)));
   const [words, setWords] = useState('');
   const [openId, setOpenId] = useState<string | null>(first?.id ?? null);
   const [activeFact, setActiveFact] = useState<number | null>(null);
   const [tab, setTab] = useState<Tab>('letter');
+  const [panel, setPanel] = useState<Panel | null>(null);
+  const asking = useAsk();
 
   const counts = countBins(desk.messages);
   const visible = byUrgency(desk.messages.filter((message) => isInBin(message, bin) && matches(message, words)));
@@ -51,6 +59,19 @@ export function Desk({ initial, firstBin, firstId, isDemo }: Props) {
   function openNext(after: Message) {
     const at = visible.findIndex(({ id }) => id === after.id);
     open((visible[at + 1] ?? visible[at - 1])?.id ?? null);
+  }
+
+  function show(id: string) {
+    const message = desk.messages.find((letter) => letter.id === id);
+    setPanel(null);
+    setWords('');
+    setBin(message ? homeOf(message) : 'all');
+    open(id);
+  }
+
+  function pickTool(tool: Tool) {
+    if (tool === 'brief' && !asking.isBusy) void asking.ask(null);
+    setPanel(tool === 'brief' ? 'ask' : tool);
   }
 
   function pickBin(next: Bin) {
@@ -71,6 +92,12 @@ export function Desk({ initial, firstBin, firstId, isDemo }: Props) {
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
+      if (panel) return;
+      if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
+        event.preventDefault();
+        setPanel('ask');
+        return;
+      }
       const isTyping = event.target instanceof Element && event.target.closest('input, textarea, select');
       if (isTyping || event.metaKey || event.ctrlKey || event.altKey) return;
       if (event.key === 'j' || event.key === 'ArrowDown') step(1);
@@ -109,6 +136,7 @@ export function Desk({ initial, firstBin, firstId, isDemo }: Props) {
             <span className={cn('tabular-nums', name === bin ? 'text-letter' : 'text-ink')}>{counts[name]}</span>
           </button>
         ))}
+        <Tools onPick={pickTool} className="ml-auto pl-4 max-lg:hidden" />
       </nav>
 
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] gap-5 px-4 pb-4 max-lg:content-start lg:grid-cols-[16rem_minmax(0,1fr)_24rem] lg:px-6 lg:pb-6 xl:grid-cols-[18rem_minmax(0,1fr)_27rem] 2xl:grid-cols-[20rem_minmax(0,1fr)_34rem] 3xl:grid-cols-[22rem_minmax(0,1fr)_58rem] 3xl:gap-7">
@@ -132,6 +160,7 @@ export function Desk({ initial, firstBin, firstId, isDemo }: Props) {
             )}
           </div>
           <div className="flex shrink-0 gap-2 max-lg:scrollbar-none max-lg:overflow-x-auto lg:flex-col">
+            <Tools onPick={pickTool} className="lg:hidden" />
             {unread.length > 1 && (
               <Button look="plain" size="small" onClick={() => desk.readAll(unread)} disabled={desk.readingId !== null}>
                 <ScanLine aria-hidden />
@@ -175,6 +204,7 @@ export function Desk({ initial, firstBin, firstId, isDemo }: Props) {
               <Letter
                 key={current.id}
                 message={current}
+                before={desk.messages.find(({ id }) => id === current.reply_to)}
                 reading={desk.readingId === current.id}
                 activeFact={activeFact}
                 onPickFact={setActiveFact}
@@ -191,6 +221,7 @@ export function Desk({ initial, firstBin, firstId, isDemo }: Props) {
               onPickFact={pickFact}
               onStay={() => setOpenId(current.id)}
               onLeave={() => openNext(current)}
+              onOpen={show}
               isDemo={isDemo}
             />
           </>
@@ -198,6 +229,30 @@ export function Desk({ initial, firstBin, firstId, isDemo }: Props) {
           <EmptyDesk bin={bin} done={counts.done} later={counts.later} searching={words !== ''} />
         )}
       </div>
+
+      {panel === 'ask' && (
+        <Ask messages={desk.messages} state={asking} onOpen={show} onClose={() => setPanel(null)} />
+      )}
+      {panel === 'speed' && <Speed desk={desk} onClose={() => setPanel(null)} />}
+    </div>
+  );
+}
+
+function Tools({ onPick, className }: { onPick: (tool: Tool) => void; className?: string }) {
+  return (
+    <div className={cn('flex shrink-0 items-center gap-2', className)}>
+      <Button look="plain" size="small" onClick={() => onPick('brief')}>
+        <Sunrise aria-hidden />
+        Brief me
+      </Button>
+      <Button look="plain" size="small" onClick={() => onPick('ask')} title="Keys: ⌘K or Ctrl K">
+        <MessageCircleQuestion aria-hidden />
+        Ask
+      </Button>
+      <Button size="small" onClick={() => onPick('speed')}>
+        <Zap aria-hidden />
+        Speed mode
+      </Button>
     </div>
   );
 }

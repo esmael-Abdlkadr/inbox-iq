@@ -1,14 +1,16 @@
 import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import { buttonStyle } from '@/components/button';
 import { Floor } from '@/components/floor';
-import { Logo } from '@/components/logo';
 import { OpenDesk } from '@/components/open-desk';
+import { SafeRoom } from '@/components/safe-room';
 import { Scores } from '@/components/scores';
+import { SiteFooter, SiteHeader, WIDE } from '@/components/site';
 import { readSamples } from '@/lib/demo/samples';
+import { readToday, type GameLetter } from '@/lib/game/letters';
 import { report } from '@/lib/quality/report';
 import { createClient } from '@/lib/supabase/server';
 
-const CODE = 'https://github.com/esmael-Abdlkadr/inbox-iq';
-const WIDE = 'mx-auto w-full max-w-[128rem] px-4 sm:px-8 2xl:px-12';
 
 export default async function FrontPage({ searchParams }: PageProps<'/'>) {
   const failed = (await searchParams).error !== undefined;
@@ -19,20 +21,7 @@ export default async function FrontPage({ searchParams }: PageProps<'/'>) {
 
   return (
     <>
-      <header className={`${WIDE} flex h-20 items-center justify-between`}>
-        <Logo />
-        <nav className="flex items-center gap-6 font-medium" aria-label="Page">
-          <a href="#teach" className="hidden underline-offset-4 hover:underline sm:block">
-            Teach it
-          </a>
-          <a href="#tested" className="hidden underline-offset-4 hover:underline sm:block">
-            How good is it?
-          </a>
-          <a href={CODE} className="underline-offset-4 hover:underline">
-            Code
-          </a>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main>
         <div className={`${WIDE} pt-4 pb-8 sm:pt-8 sm:pb-10`}>
@@ -58,6 +47,22 @@ export default async function FrontPage({ searchParams }: PageProps<'/'>) {
               Made-up letters, read by the real AI. Everything in orange was written or marked by the AI.
             </p>
           </div>
+        </section>
+
+        <SafeRoom />
+
+        <section aria-label="Trick or real?" className={`${WIDE} grid items-center gap-x-20 gap-y-10 py-20 lg:grid-cols-2 lg:py-28`}>
+          <div>
+            <h2 className="text-4xl sm:text-5xl">Are you better than the AI?</h2>
+            <p className="mt-4 mb-7 max-w-[58ch] text-lg leading-relaxed text-soft">
+              Ten letters a day. Some want your money, your password, or give secret orders to an AI. The AI read the same
+              ten, and it makes mistakes too.
+            </p>
+            <Link href="/play" className={buttonStyle({ size: 'large' })}>
+              Play today&apos;s ten letters
+            </Link>
+          </div>
+          <Teaser letter={readToday().letters[0]} />
         </section>
 
         <section id="teach" className={`${WIDE} grid items-center gap-x-20 gap-y-10 py-20 lg:grid-cols-2 lg:py-28`}>
@@ -93,15 +98,20 @@ export default async function FrontPage({ searchParams }: PageProps<'/'>) {
         </section>
       </main>
 
-      <footer className="border-t border-line">
-        <div className={`${WIDE} flex flex-wrap justify-between gap-x-12 gap-y-3 py-8 text-soft`}>
-          <p>Next.js, TypeScript, Supabase, LangChain and Google Gemini.</p>
-          <a href={CODE} className="underline underline-offset-4 hover:text-ink">
-            Read the code
-          </a>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
+  );
+}
+
+function Teaser({ letter: { sender_name, sender_email, subject, body } }: { letter: GameLetter }) {
+  return (
+    <article className="rounded-xl bg-letter px-5 py-6 sm:px-9 sm:py-8">
+      <p className="text-soft">Today&apos;s first letter</p>
+      <p className="mt-3 text-lg font-semibold">{sender_name}</p>
+      <p className="break-all text-soft">{sender_email}</p>
+      <h3 className="mt-4 mb-3 text-3xl">{subject}</h3>
+      <p className="max-w-[62ch] text-lg leading-relaxed whitespace-pre-wrap">{body}</p>
+    </article>
   );
 }
 

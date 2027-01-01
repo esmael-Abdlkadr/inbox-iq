@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/button';
+import { Dictate } from '@/components/dictate';
 import { Field, Input, Textarea } from '@/components/field';
 import { request } from '@/lib/request';
 import { useAction } from '@/lib/use-action';
@@ -81,9 +82,14 @@ export function NewMessageForm() {
       <Field label="Subject">
         <Input {...field('subject')} required maxLength={200} />
       </Field>
-      <Field label="Letter">
-        <Textarea {...field('body')} required minLength={10} maxLength={5000} rows={9} />
-      </Field>
+      <div>
+        <Field label="Letter">
+          <Textarea {...field('body')} required minLength={10} maxLength={5000} rows={9} />
+        </Field>
+        <div className="mt-1 -ml-2">
+          <Dictate onText={(text) => setMessage((old) => ({ ...old, body: `${old.body} ${text}`.trim() }))} />
+        </div>
+      </div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
         <Button type="submit" busy={busy}>
           {busy ? 'Reading the letter' : 'Let the AI read it'}

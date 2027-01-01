@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test tests/*.test.mts",
     "sort-demo": "node --env-file=.env.local scripts/sort-demo.mts",
-    "check-quality": "node --env-file=.env.local scripts/check-quality.mts"
+    "check-quality": "node --env-file=.env.local scripts/check-quality.mts",
+    "play-game": "node --env-file=.env.local scripts/play-game.mts"
   },
   "dependencies": {
     "@langchain/core": "^1.1.17",

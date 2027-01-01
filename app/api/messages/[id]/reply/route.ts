@@ -6,7 +6,7 @@ import { findTelegramConnection } from '@/lib/connections';
 import { HttpError, requireUser, route } from '@/lib/http';
 import { readInput } from '@/lib/input';
 import { takeOne } from '@/lib/limits';
-import { changeMessages, requireMessage, requireTheAi } from '@/lib/messages';
+import { changeMessages, readHistory, requireMessage, requireTheAi } from '@/lib/messages';
 import { listNotes } from '@/lib/rulebook';
 import { sendReply, withTelegram } from '@/lib/telegram/client';
 
@@ -20,8 +20,8 @@ export const POST = route(async (request: Request, { params }: Context) => {
   const user = await requireUser();
   const message = await requireMessage((await params).id);
   await takeOne('reply', request);
-  const notes = (await listNotes()).map(({ text }) => text);
-  const draft = await requireTheAi(() => writeReply(message, notes));
+  const [notes, history] = await Promise.all([listNotes(), readHistory(message)]);
+  const draft = await requireTheAi(() => writeReply(message, notes.map(({ text }) => text), history));
   const [changed] = await changeMessages(user.id, [message.id], { draft });
   return NextResponse.json({ message: changed });
 });

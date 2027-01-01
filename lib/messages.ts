@@ -8,7 +8,7 @@ import type { Analysis, Draft, IncomingMessage, Message, MessageCategory } from 
 
 const LIST_SIZE = 200;
 export const COLUMNS =
-  'id, user_id, source, gmail_id, telegram_msg_id, chat_type, chat_name, sender_email, sender_name, sender_username, subject, body, category, reading, draft, status, snoozed_until, answer, handled_at, moved_by_you, processed_at, created_at';
+  'id, user_id, source, gmail_id, telegram_msg_id, chat_type, chat_name, sender_email, sender_name, sender_username, subject, body, category, reading, draft, status, snoozed_until, answer, handled_at, moved_by_you, reply_to, processed_at, created_at';
 
 type Change = Partial<{
   category: MessageCategory;
@@ -40,6 +40,12 @@ export async function requireMessage(id: string): Promise<Message> {
   return data as unknown as Message;
 }
 
+export async function readHistory({ reply_to: id }: Message): Promise<string> {
+  if (!id) return '';
+  const before = await requireMessage(id).catch(() => null);
+  return before ? `${before.sender_name} wrote:\n${before.body}\n\nYou answered:\n${before.answer ?? ''}` : '';
+}
+
 export async function tryTheAi<Result>(work: () => Promise<Result>): Promise<Result | null> {
   try {
     return await work();
@@ -61,7 +67,7 @@ export async function analyze(message: IncomingMessage): Promise<Analysis> {
 
 export async function addMessage(
   userId: string,
-  message: IncomingMessage,
+  message: IncomingMessage & { reply_to?: string },
   analysis: Analysis | null
 ): Promise<string> {
   const { data, error } = await createAdminClient()

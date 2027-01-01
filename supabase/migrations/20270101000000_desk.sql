@@ -5,7 +5,8 @@ alter table public.emails
   add column snoozed_until timestamptz,
   add column answer text check (char_length(answer) <= 4000),
   add column handled_at timestamptz,
-  add column moved_by_you boolean not null default false;
+  add column moved_by_you boolean not null default false,
+  add column reply_to uuid references public.emails (id) on delete set null;
 
 create table public.notes (
   id uuid primary key default gen_random_uuid(),
@@ -23,6 +24,7 @@ create table public.rules (
   created_at timestamptz not null default now()
 );
 
+create index emails_reply_to_idx on public.emails (reply_to) where reply_to is not null;
 create index notes_user_idx on public.notes (user_id, created_at);
 create index rules_user_idx on public.rules (user_id, created_at);
 
