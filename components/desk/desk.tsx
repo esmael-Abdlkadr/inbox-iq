@@ -2,7 +2,7 @@
 
 import { ArrowLeft, Inbox, MessageCircleQuestion, ScanLine, Search, Sunrise, Zap } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Button, buttonStyle } from '@/components/button';
 import { Input } from '@/components/field';
 import { BIN_LABELS, BINS, byUrgency, countBins, isInBin, matches, toBin, type Bin } from '@/lib/summary';
@@ -43,6 +43,7 @@ export function Desk({ initial, firstBin, firstId, isDemo }: Props) {
   const [tab, setTab] = useState<Tab>('letter');
   const [panel, setPanel] = useState<Panel | null>(null);
   const asking = useAsk();
+  const listTop = useRef(0);
 
   const counts = countBins(desk.messages);
   const visible = byUrgency(desk.messages.filter((message) => isInBin(message, bin) && matches(message, words)));
@@ -50,7 +51,12 @@ export function Desk({ initial, firstBin, firstId, isDemo }: Props) {
   const current = opened ?? visible[0];
   const unread = desk.messages.filter((message) => isInBin(message, 'new')).map(({ id }) => id);
 
+  useLayoutEffect(() => {
+    window.scrollTo({ top: openId === null ? listTop.current : 0, behavior: 'instant' });
+  }, [openId]);
+
   function open(id: string | null) {
+    if (openId === null) listTop.current = window.scrollY;
     setOpenId(id);
     setActiveFact(null);
     setTab('letter');

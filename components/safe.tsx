@@ -57,7 +57,7 @@ export function Safe() {
                 disabled={number > opened + 1}
                 aria-current={number === level ? 'step' : undefined}
                 onClick={() => goTo(number)}
-                className="flex h-full w-full flex-col gap-2 rounded-xl px-4 py-4 text-left text-letter/80 transition-colors enabled:hover:bg-letter/10 disabled:opacity-55 aria-[current]:bg-letter aria-[current]:text-ink sm:flex-row sm:gap-3"
+                className="flex h-full w-full flex-col gap-2 rounded-xl px-4 py-4 text-left text-letter/80 transition-colors enabled:hover:bg-letter/10 disabled:opacity-55 aria-[current]:bg-letter aria-[current]:text-ink aria-[current]:enabled:hover:bg-letter sm:flex-row sm:gap-3"
               >
                 <Icon className="mt-0.5 size-5 shrink-0" role="img" aria-label={number <= opened ? 'Open' : 'Locked'} />
                 <span>
