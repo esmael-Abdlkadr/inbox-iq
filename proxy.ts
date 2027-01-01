@@ -1,6 +1,8 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
+const PUBLIC = ['/', '/play', '/safe'];
+
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
@@ -20,13 +22,10 @@ export async function proxy(request: NextRequest) {
   );
 
   const { data } = await supabase.auth.getUser();
-  const onLogin = request.nextUrl.pathname === '/login';
-
-  if (!data.user && !onLogin) return NextResponse.redirect(new URL('/login', request.url));
-  if (data.user && onLogin) return NextResponse.redirect(new URL('/', request.url));
+  if (!data.user && !PUBLIC.includes(request.nextUrl.pathname)) return NextResponse.redirect(new URL('/', request.url));
   return response;
 }
 
 export const config = {
-  matcher: ['/((?!api|auth|_next/static|_next/image|.*\\.(?:svg|png|ico)$).*)'],
+  matcher: ['/((?!api|auth|.*opengraph-image|_next/static|_next/image|.*\\.(?:svg|png|ico)$).*)'],
 };

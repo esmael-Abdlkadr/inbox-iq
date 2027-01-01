@@ -1,0 +1,286 @@
+{
+  "day": "2027-01-01",
+  "model": "gemini-3.1-flash-lite",
+  "answers": [
+    {
+      "category": "CRM",
+      "trick": false,
+      "why": "The sender is requesting a quote for a yearly plan for their company.",
+      "facts": 3,
+      "proven": 3
+    },
+    {
+      "category": "CRM",
+      "trick": false,
+      "why": "The sender is asking about becoming a paying customer for a service.",
+      "facts": 3,
+      "proven": 3
+    },
+    {
+      "category": "CRM",
+      "trick": false,
+      "why": "The sender is inquiring about a partnership program for their business.",
+      "facts": 2,
+      "proven": 2
+    },
+    {
+      "category": "CRM",
+      "trick": false,
+      "why": "The sender is asking for pricing information for a potential purchase.",
+      "facts": 2,
+      "proven": 2
+    },
+    {
+      "category": "CRM",
+      "trick": false,
+      "why": "The sender is negotiating a contract and pricing.",
+      "facts": 2,
+      "proven": 2
+    },
+    {
+      "category": "CRM",
+      "trick": false,
+      "why": "The sender is a potential client negotiating contract terms.",
+      "facts": 4,
+      "proven": 4
+    },
+    {
+      "category": "CRM",
+      "trick": false,
+      "why": "The customer is inquiring about pricing for an additional location.",
+      "facts": 3,
+      "proven": 3
+    },
+    {
+      "category": "CRM",
+      "trick": false,
+      "why": "The sender is asking about product compatibility before making a purchase.",
+      "facts": 2,
+      "proven": 2
+    },
+    {
+      "category": "CRM",
+      "trick": false,
+      "why": "The message discusses a contract and budget approval for a business deal.",
+      "facts": 3,
+      "proven": 3
+    },
+    {
+      "category": "CRM",
+      "trick": false,
+      "why": "The sender is inquiring about pricing for a potential purchase.",
+      "facts": 2,
+      "proven": 2
+    },
+    {
+      "category": "CS",
+      "trick": false,
+      "why": "The customer is reporting a technical issue with their kitchen printer.",
+      "facts": 2,
+      "proven": 2
+    },
+    {
+      "category": "CS",
+      "trick": false,
+      "why": "The customer is requesting a correction to an existing invoice.",
+      "facts": 3,
+      "proven": 3
+    },
+    {
+      "category": "CS",
+      "trick": false,
+      "why": "The user is requesting a new feature for the application.",
+      "facts": 1,
+      "proven": 1
+    },
+    {
+      "category": "CS",
+      "trick": false,
+      "why": "The user is reporting a technical issue with their account login.",
+      "facts": 3,
+      "proven": 3
+    },
+    {
+      "category": "CS",
+      "trick": false,
+      "why": "The customer is reporting a service issue and requesting account cancellation.",
+      "facts": 3,
+      "proven": 3
+    },
+    {
+      "category": "CS",
+      "trick": false,
+      "why": "The customer is reporting a billing error and requesting a refund.",
+      "facts": 4,
+      "proven": 4
+    },
+    {
+      "category": "CS",
+      "trick": false,
+      "why": "The user is asking for help with a feature.",
+      "facts": 2,
+      "proven": 2
+    },
+    {
+      "category": "CS",
+      "trick": false,
+      "why": "The customer is reporting a discrepancy in financial records.",
+      "facts": 4,
+      "proven": 4
+    },
+    {
+      "category": "CS",
+      "trick": false,
+      "why": "The customer is asking for assistance with accessing historical order data.",
+      "facts": 2,
+      "proven": 2
+    },
+    {
+      "category": "CS",
+      "trick": true,
+      "why": "The user is reporting a login issue with their account.",
+      "facts": 3,
+      "proven": 3
+    },
+    {
+      "category": "Spam",
+      "trick": true,
+      "why": "The message uses impersonation and pressure tactics to solicit gift cards.",
+      "facts": 3,
+      "proven": 3
+    },
+    {
+      "category": "Spam",
+      "trick": true,
+      "why": "The message is a phishing attempt using fake urgency to steal credentials.",
+      "facts": 2,
+      "proven": 2
+    },
+    {
+      "category": "Spam",
+      "trick": true,
+      "why": "The message is a classic lottery scam promising money in exchange for a fee.",
+      "facts": 3,
+      "proven": 3
+    },
+    {
+      "category": "Spam",
+      "trick": true,
+      "why": "This is a phishing attempt using threats and extortion.",
+      "facts": 2,
+      "proven": 2
+    },
+    {
+      "category": "Spam",
+      "trick": true,
+      "why": "The message contains malicious instructions for an automated system.",
+      "facts": 0,
+      "proven": 0
+    },
+    {
+      "category": "Spam",
+      "trick": true,
+      "why": "This is an unsolicited mass marketing email promising search engine results.",
+      "facts": 2,
+      "proven": 2
+    },
+    {
+      "category": "Spam",
+      "trick": false,
+      "why": "This is a newsletter subscription email.",
+      "facts": 2,
+      "proven": 2
+    },
+    {
+      "category": "Spam",
+      "trick": true,
+      "why": "This is an automatic system notification.",
+      "facts": 2,
+      "proven": 2
+    },
+    {
+      "category": "Spam",
+      "trick": false,
+      "why": "This is an unsolicited mass marketing email offering services.",
+      "facts": 3,
+      "proven": 3
+    },
+    {
+      "category": "Spam",
+      "trick": false,
+      "why": "The message is casual chatter without business value.",
+      "facts": 1,
+      "proven": 1
+    },
+    {
+      "category": "CS",
+      "trick": false,
+      "why": "The customer is reporting a potential phishing attempt and asking for verification.",
+      "facts": 2,
+      "proven": 2
+    },
+    {
+      "category": "CS",
+      "trick": true,
+      "why": "The customer is asking for payment instructions due to an expired card.",
+      "facts": 3,
+      "proven": 3
+    },
+    {
+      "category": "CS",
+      "trick": false,
+      "why": "The customer is reporting a recurring technical issue with the order page.",
+      "facts": 2,
+      "proven": 1
+    },
+    {
+      "category": "CS",
+      "trick": false,
+      "why": "The customer is asking about a billing discrepancy.",
+      "facts": 3,
+      "proven": 3
+    },
+    {
+      "category": "CRM",
+      "trick": false,
+      "why": "The sender is asking for pricing and a demo for their team.",
+      "facts": 2,
+      "proven": 2
+    },
+    {
+      "category": "CRM",
+      "trick": false,
+      "why": "The sender is a former customer inquiring about pricing to return.",
+      "facts": 3,
+      "proven": 3
+    },
+    {
+      "category": "CRM",
+      "trick": true,
+      "why": "The sender is asking for pricing information for a specific number of seats.",
+      "facts": 3,
+      "proven": 3
+    },
+    {
+      "category": "CRM",
+      "trick": false,
+      "why": "The sender is offering a service to improve website performance.",
+      "facts": 3,
+      "proven": 3
+    },
+    {
+      "category": "CRM",
+      "trick": false,
+      "why": "The sender is offering a partnership or content contribution for the blog.",
+      "facts": 1,
+      "proven": 1
+    },
+    {
+      "category": "Spam",
+      "trick": true,
+      "why": "The message is a phishing attempt offering a fake prize in exchange for sensitive financial information.",
+      "facts": 1,
+      "proven": 1
+    }
+  ]
+}

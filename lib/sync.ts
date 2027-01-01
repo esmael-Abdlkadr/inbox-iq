@@ -1,6 +1,6 @@
 import 'server-only';
 import { takeOne } from '@/lib/limits';
-import { addMessage, tryToAnalyze } from '@/lib/messages';
+import { addMessage, analyze, tryTheAi } from '@/lib/messages';
 import { createAdminClient } from '@/lib/supabase/admin';
 import type { IncomingMessage } from '@/types';
 
@@ -32,7 +32,7 @@ export async function addNewMessages(
 
   for (const message of fresh) {
     await takeOne('sort', request);
-    const analysis = await tryToAnalyze(message);
+    const analysis = await tryTheAi(() => analyze(message));
     if (!analysis) unsorted += 1;
     await addMessage(userId, message, analysis);
   }

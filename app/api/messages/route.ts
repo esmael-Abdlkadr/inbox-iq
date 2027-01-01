@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { HttpError, requireUser, route } from '@/lib/http';
+import { requireUser, route } from '@/lib/http';
+import { readInput } from '@/lib/input';
 import { takeOne } from '@/lib/limits';
-import { addMessage, tryToAnalyze } from '@/lib/messages';
+import { addMessage, analyze, tryTheAi } from '@/lib/messages';
 
 export const maxDuration = 60;
 
@@ -15,12 +16,9 @@ const pastedMessage = z.object({
 
 export const POST = route(async (request: Request) => {
   const user = await requireUser();
-  const input = pastedMessage.safeParse(await request.json().catch(() => null));
-  if (!input.success) throw new HttpError(422, input.error.issues[0].message);
-
+  const message = { source: 'email' as const, ...(await readInput(request, pastedMessage)) };
   await takeOne('sort', request);
-  const message = { source: 'email' as const, ...input.data };
-  const analysis = await tryToAnalyze(message);
+  const analysis = await tryTheAi(() => analyze(message));
   const id = await addMessage(user.id, message, analysis);
   return NextResponse.json({ id, sorted: analysis !== null });
 });
